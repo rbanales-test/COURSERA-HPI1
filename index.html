@@ -33,25 +33,25 @@
     background-color: var(--sae-gris);
     font-family: var(--font-family);
     color: var(--sae-azul);
-    overflow: hidden; /* Cero scroll en el iframe */
+    overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
   }
 
-  /* Contenedor exacto 692 x 745 px (adaptable si el viewport es menor) */
+  /* Contenedor exacto 707 x 500 px (100% fluido en el iframe) */
   .app-shell {
     width: 100%;
-    max-width: 692px;
+    max-width: 707px;
     height: 100%;
-    max-height: 745px;
+    max-height: 500px;
     background-color: var(--sae-blanco);
     border: 1px solid rgba(3, 0, 31, 0.15);
-    border-radius: 10px;
+    border-radius: 8px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    box-shadow: 0 6px 24px rgba(3, 0, 31, 0.1);
+    box-shadow: 0 4px 16px rgba(3, 0, 31, 0.08);
   }
 
   /* Foco accesible WCAG 2.1 */
@@ -61,12 +61,13 @@
     outline-offset: 2px;
   }
 
-  /* Barra Superior / Progreso */
+  /* Barra Superior Compacta (44px) */
   .top-bar {
     background-color: var(--sae-azul);
     color: var(--sae-blanco);
-    padding: 0.9rem 1.4rem;
-    border-bottom: 4px solid var(--sae-naranja);
+    height: 44px;
+    padding: 0 1.1rem;
+    border-bottom: 3px solid var(--sae-naranja);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -74,51 +75,50 @@
   }
 
   .course-tag {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.05em;
     background-color: var(--sae-morado);
-    padding: 0.25rem 0.6rem;
+    padding: 0.2rem 0.55rem;
     border-radius: 4px;
   }
 
   .slide-indicators {
     display: flex;
-    gap: 0.45rem;
+    gap: 0.4rem;
     align-items: center;
   }
 
   .step-dot {
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.35);
+    border: 2px solid rgba(255, 255, 255, 0.4);
     background: transparent;
     color: var(--sae-blanco);
     font-family: var(--font-family);
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     font-weight: 700;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: all 0.2s ease;
   }
 
   .step-dot[aria-current="step"] {
     background-color: var(--sae-naranja);
     border-color: var(--sae-naranja);
-    color: var(--sae-azul); /* Contraste 5.8:1 AA */
+    color: var(--sae-azul);
     font-weight: 800;
   }
 
-  /* Área Central de Diapositivas */
+  /* Área Central de Diapositivas (410px disponibles) */
   .slides-viewport {
     flex: 1;
     position: relative;
     overflow: hidden;
-    padding: 1.35rem 1.5rem;
+    padding: 0.85rem 1.15rem;
     display: flex;
     flex-direction: column;
   }
@@ -128,7 +128,7 @@
     flex-direction: column;
     height: 100%;
     justify-content: space-between;
-    animation: fadeIn 0.25s ease;
+    animation: fadeIn 0.2s ease;
   }
 
   .slide.active {
@@ -136,48 +136,48 @@
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; }
+    to { opacity: 1; }
   }
 
   h1 {
     font-weight: 800;
-    font-size: 1.45rem;
+    font-size: 1.25rem;
     line-height: 1.2;
     color: var(--sae-azul);
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.25rem;
   }
 
   h2 {
     font-weight: 800;
-    font-size: 1.25rem;
-    line-height: 1.25;
+    font-size: 1.1rem;
+    line-height: 1.2;
     color: var(--sae-azul);
-    margin-bottom: 0.35rem;
+    margin-bottom: 0.2rem;
   }
 
   .subtitle {
-    font-size: 0.92rem;
+    font-size: 0.82rem;
     color: #343152;
-    line-height: 1.45;
+    line-height: 1.35;
   }
 
-  /* PANTALLA 1: TUTORIAL */
+  /* ================= PANTALLA 1: TUTORIAL ================= */
   .tutorial-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.85rem;
-    margin: 1rem 0;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
   }
 
   .tut-card {
     background-color: var(--sae-gris);
     border-radius: 8px;
-    padding: 1rem 0.9rem;
+    padding: 0.8rem 0.75rem;
     border-top: 4px solid var(--sae-morado);
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .tut-card:nth-child(2) {
@@ -189,83 +189,82 @@
   }
 
   .tut-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 6px;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
     background-color: var(--sae-azul);
     color: var(--sae-blanco);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 800;
-    font-size: 0.95rem;
+    font-size: 0.82rem;
   }
 
   .tut-card h3 {
-    font-size: 0.95rem;
+    font-size: 0.88rem;
     font-weight: 800;
     color: var(--sae-azul);
   }
 
   .tut-card p {
-    font-size: 0.83rem;
-    line-height: 1.4;
+    font-size: 0.78rem;
+    line-height: 1.35;
     color: #2c2a42;
   }
 
   .nav-tip-box {
     background-color: #f0ecf8;
     border: 1px solid rgba(115, 3, 192, 0.25);
-    border-radius: 8px;
-    padding: 0.85rem 1rem;
-    font-size: 0.85rem;
+    border-radius: 6px;
+    padding: 0.65rem 0.85rem;
+    font-size: 0.78rem;
+    line-height: 1.35;
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 0.65rem;
   }
 
   .nav-tip-badge {
     background-color: var(--sae-morado);
     color: var(--sae-blanco);
     font-weight: 700;
-    font-size: 0.72rem;
-    padding: 0.2rem 0.5rem;
+    font-size: 0.68rem;
+    padding: 0.2rem 0.45rem;
     border-radius: 4px;
     text-transform: uppercase;
     flex-shrink: 0;
   }
 
-  /* PANTALLA 2: TRIÁNGULO VISUAL INTERACTIVO */
+  /* ================= PANTALLA 2: TRIÁNGULO VISUAL ================= */
   .triangle-layout {
     display: grid;
-    grid-template-columns: 235px 1fr;
-    gap: 1rem;
-    align-items: center;
+    grid-template-columns: 205px 1fr;
+    gap: 0.85rem;
+    align-items: stretch;
     flex: 1;
-    margin: 0.5rem 0;
+    margin-top: 0.45rem;
+    min-height: 0;
   }
 
   .triangle-visual {
     background-color: var(--sae-azul);
-    border-radius: 10px;
-    padding: 0.75rem;
+    border-radius: 8px;
+    padding: 0.6rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    height: 100%;
-    max-height: 410px;
+    justify-content: space-between;
   }
 
   .triangle-visual svg {
     width: 100%;
-    max-width: 210px;
+    max-width: 155px;
     height: auto;
   }
 
   .svg-node {
     cursor: pointer;
-    transition: transform 0.2s ease;
   }
 
   .svg-node:hover circle {
@@ -276,25 +275,21 @@
   .vertex-buttons {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.35rem;
     width: 100%;
-    margin-top: 0.6rem;
   }
 
   .vertex-btn {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.12);
     color: var(--sae-blanco);
     border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 6px;
-    padding: 0.45rem 0.65rem;
+    border-radius: 5px;
+    padding: 0.38rem 0.55rem;
     font-family: var(--font-family);
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 700;
     text-align: left;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
   }
 
   .vertex-btn[aria-selected="true"] {
@@ -306,14 +301,13 @@
 
   .vertex-detail {
     background-color: var(--sae-gris);
-    border-left: 5px solid var(--sae-morado);
+    border-left: 4px solid var(--sae-morado);
     border-radius: 0 8px 8px 0;
-    padding: 1.15rem;
-    height: 100%;
-    max-height: 410px;
+    padding: 0.85rem 0.95rem;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    height: 100%;
   }
 
   .vertex-detail[hidden] {
@@ -324,76 +318,77 @@
     display: inline-block;
     background-color: var(--sae-morado);
     color: var(--sae-blanco);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    padding: 0.2rem 0.55rem;
+    padding: 0.15rem 0.5rem;
     border-radius: 4px;
     text-transform: uppercase;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
     width: fit-content;
   }
 
   .vertex-detail h3 {
-    font-size: 1.08rem;
+    font-size: 0.96rem;
     font-weight: 800;
     color: var(--sae-azul);
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
   }
 
   .vertex-detail p {
-    font-size: 0.86rem;
-    line-height: 1.45;
-    margin-bottom: 0.65rem;
+    font-size: 0.79rem;
+    line-height: 1.35;
+    margin-bottom: 0.45rem;
   }
 
   .vertex-detail ul {
-    margin-left: 1.1rem;
-    font-size: 0.84rem;
-    line-height: 1.4;
+    margin-left: 1rem;
+    font-size: 0.77rem;
+    line-height: 1.33;
   }
 
   .vertex-detail li {
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.3rem;
   }
 
   .mini-quote {
-    margin-top: 0.65rem;
+    margin-top: 0.4rem;
     background-color: var(--sae-blanco);
-    padding: 0.55rem 0.75rem;
-    border-radius: 6px;
-    font-size: 0.8rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
     font-style: italic;
     font-weight: 500;
     border: 1px solid rgba(3, 0, 31, 0.1);
   }
 
-  /* PANTALLA 3: QUIZ PASO A PASO */
+  /* ================= PANTALLA 3: QUIZ PASO A PASO ================= */
   .quiz-header-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.35rem;
   }
 
   .q-counter {
     background-color: var(--sae-azul);
     color: var(--sae-blanco);
-    font-size: 0.78rem;
+    font-size: 0.72rem;
     font-weight: 700;
-    padding: 0.25rem 0.65rem;
+    padding: 0.2rem 0.6rem;
     border-radius: 20px;
+    flex-shrink: 0;
   }
 
   .quiz-card-step {
     background-color: var(--sae-blanco);
     border: 2px solid var(--sae-gris);
-    border-radius: 10px;
-    padding: 1.1rem;
+    border-radius: 8px;
+    padding: 0.75rem 0.9rem;
     flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    margin-bottom: 0.65rem;
+    min-height: 0;
   }
 
   .quiz-card-step[hidden] {
@@ -406,31 +401,30 @@
 
   legend {
     font-weight: 700;
-    font-size: 0.96rem;
-    line-height: 1.38;
+    font-size: 0.85rem;
+    line-height: 1.3;
     color: var(--sae-azul);
-    margin-bottom: 0.8rem;
+    margin-bottom: 0.55rem;
   }
 
   .options-stack {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.4rem;
   }
 
   .opt-btn {
     background-color: var(--sae-gris);
     color: var(--sae-azul);
     border: 2px solid transparent;
-    border-radius: 7px;
-    padding: 0.65rem 0.85rem;
+    border-radius: 6px;
+    padding: 0.48rem 0.7rem;
     text-align: left;
     font-family: var(--font-family);
-    font-size: 0.85rem;
-    line-height: 1.38;
+    font-size: 0.77rem;
+    line-height: 1.3;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.15s ease;
   }
 
   .opt-btn:hover:not(:disabled) {
@@ -453,11 +447,11 @@
   }
 
   .q-feedback {
-    margin-top: 0.65rem;
-    padding: 0.65rem 0.85rem;
-    border-radius: 6px;
-    font-size: 0.82rem;
-    line-height: 1.38;
+    margin-top: 0.45rem;
+    padding: 0.45rem 0.65rem;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    line-height: 1.3;
     display: none;
   }
 
@@ -481,17 +475,17 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-top: 0.5rem;
+    margin-top: 0.4rem;
   }
 
   .q-mini-btn {
     background-color: var(--sae-morado);
     color: var(--sae-blanco);
     border: none;
-    border-radius: 6px;
-    padding: 0.45rem 0.9rem;
+    border-radius: 5px;
+    padding: 0.38rem 0.75rem;
     font-family: var(--font-family);
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 700;
     cursor: pointer;
   }
@@ -501,20 +495,19 @@
     cursor: not-allowed;
   }
 
-  /* Resultado Final dentro de Pantalla 3 */
+  /* Resultado Final */
   .result-panel {
     background-color: var(--sae-azul);
     color: var(--sae-blanco);
-    border-radius: 10px;
-    padding: 1.5rem;
+    border-radius: 8px;
+    padding: 1.1rem;
     text-align: center;
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.75rem;
-    margin-bottom: 0.65rem;
+    gap: 0.6rem;
   }
 
   .result-panel[hidden] {
@@ -525,15 +518,16 @@
     background-color: var(--sae-naranja);
     color: var(--sae-azul);
     font-weight: 800;
-    font-size: 1.35rem;
-    padding: 0.45rem 1.1rem;
-    border-radius: 8px;
+    font-size: 1.2rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
   }
 
-  /* Barra Inferior de Navegación de Diapositivas */
+  /* Barra Inferior Compacta (46px) */
   .bottom-nav {
     background-color: var(--sae-gris);
-    padding: 0.8rem 1.5rem;
+    height: 46px;
+    padding: 0 1.15rem;
     border-top: 1px solid rgba(3, 0, 31, 0.12);
     display: flex;
     justify-content: space-between;
@@ -542,25 +536,24 @@
   }
 
   .slide-label {
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 700;
     color: #3a3759;
   }
 
   .nav-btns {
     display: flex;
-    gap: 0.65rem;
+    gap: 0.5rem;
   }
 
   .btn-nav {
     font-family: var(--font-family);
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    padding: 0.55rem 1.1rem;
-    border-radius: 6px;
+    padding: 0.38rem 0.9rem;
+    border-radius: 5px;
     cursor: pointer;
     border: 2px solid var(--sae-azul);
-    transition: all 0.15s ease;
   }
 
   .btn-prev {
@@ -575,7 +568,7 @@
   .btn-next {
     background-color: var(--sae-naranja);
     border-color: var(--sae-naranja);
-    color: var(--sae-azul); /* Contraste 5.8:1 AA */
+    color: var(--sae-azul);
     font-weight: 800;
   }
 
@@ -652,43 +645,32 @@
       <div class="triangle-layout">
         <!-- Columna Izquierda: Diagrama SVG + Selector -->
         <div class="triangle-visual">
-          <svg viewBox="0 0 220 185" role="img" aria-label="Diagrama triangular conectando Tono, Forma y Experiencia de Vida">
-            <!-- Líneas del triángulo -->
-            <polygon points="110,24 28,156 192,156" fill="none" stroke="#7303C0" stroke-width="3" />
-            <polygon points="110,36 39,149 181,149" fill="rgba(115, 3, 192, 0.18)" />
-            <!-- Centro -->
-            <text x="110" y="112" fill="#f4f4f4" font-size="10" font-weight="700" text-anchor="middle">TÚ ERES EL</text>
-            <text x="110" y="125" fill="#ED5724" font-size="11" font-weight="800" text-anchor="middle">PROYECTO</text>
+          <svg viewBox="0 0 220 175" role="img" aria-label="Diagrama triangular conectando Tono, Forma y Experiencia de Vida">
+            <polygon points="110,22 28,150 192,150" fill="none" stroke="#7303C0" stroke-width="3" />
+            <polygon points="110,34 39,143 181,143" fill="rgba(115, 3, 192, 0.2)" />
+            <text x="110" y="106" fill="#f4f4f4" font-size="10" font-weight="700" text-anchor="middle">TÚ ERES EL</text>
+            <text x="110" y="120" fill="#ED5724" font-size="11" font-weight="800" text-anchor="middle">PROYECTO</text>
 
-            <!-- Vértice 1: Tono -->
             <g class="svg-node" data-v="0">
-              <circle cx="110" cy="24" r="18" fill="#ED5724" />
-              <text x="110" y="28" fill="#03001f" font-size="12" font-weight="800" text-anchor="middle">1</text>
+              <circle cx="110" cy="22" r="17" fill="#ED5724" />
+              <text x="110" y="26" fill="#03001f" font-size="12" font-weight="800" text-anchor="middle">1</text>
             </g>
 
-            <!-- Vértice 2: Forma -->
             <g class="svg-node" data-v="1">
-              <circle cx="28" cy="156" r="18" fill="#7303C0" />
-              <text x="28" y="160" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">2</text>
+              <circle cx="28" cy="150" r="17" fill="#7303C0" />
+              <text x="28" y="154" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">2</text>
             </g>
 
-            <!-- Vértice 3: Experiencia -->
             <g class="svg-node" data-v="2">
-              <circle cx="192" cy="156" r="18" fill="#7303C0" />
-              <text x="192" y="160" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">3</text>
+              <circle cx="192" cy="150" r="17" fill="#7303C0" />
+              <text x="192" y="154" fill="#ffffff" font-size="12" font-weight="800" text-anchor="middle">3</text>
             </g>
           </svg>
 
           <div class="vertex-buttons" role="tablist" aria-label="Vértices del triángulo">
-            <button type="button" class="vertex-btn" role="tab" id="vtab-0" aria-selected="true" aria-controls="vpanel-0">
-              <span>1. Tono (Audiencia)</span>
-            </button>
-            <button type="button" class="vertex-btn" role="tab" id="vtab-1" aria-selected="false" aria-controls="vpanel-1">
-              <span>2. Forma (Estructura)</span>
-            </button>
-            <button type="button" class="vertex-btn" role="tab" id="vtab-2" aria-selected="false" aria-controls="vpanel-2">
-              <span>3. Experiencia de Vida</span>
-            </button>
+            <button type="button" class="vertex-btn" role="tab" id="vtab-0" aria-selected="true" aria-controls="vpanel-0">1. Tono (Audiencia)</button>
+            <button type="button" class="vertex-btn" role="tab" id="vtab-1" aria-selected="false" aria-controls="vpanel-1">2. Forma (Estructura)</button>
+            <button type="button" class="vertex-btn" role="tab" id="vtab-2" aria-selected="false" aria-controls="vpanel-2">3. Experiencia de Vida</button>
           </div>
         </div>
 
@@ -699,7 +681,7 @@
             <h3>Tono: Investigar a quién le hablas</h3>
             <p>En marketing, el tono define cómo le hablas a cada audiencia. En tu búsqueda laboral implica adaptar tu mensaje según la cultura de la empresa:</p>
             <ul>
-              <li><strong>Entorno corporativo vs. creativo:</strong> Un despacho contable exige sobriedad; una disquera valora agilidad y sintonía cultural.</li>
+              <li><strong>Corporativo vs. creativo:</strong> Un despacho contable exige sobriedad; una disquera valora agilidad y sintonía cultural.</li>
               <li><strong>Autenticidad con límite:</strong> Sé cercano en roles creativos, pero recuerda que pides trabajo, no amistad.</li>
               <li><strong>Research real:</strong> Mencionar un proyecto reciente de la empresa demuestra interés genuino.</li>
             </ul>
@@ -711,7 +693,7 @@
             <h3>Forma: Jerarquía, congruencia y rigor</h3>
             <p>La forma es la arquitectura visual y protocolaria que sostiene tu mensaje. Si la estructura falla, el contenido pierde credibilidad antes de leerse:</p>
             <ul>
-              <li><strong>Protocolo limpio:</strong> Sin logos personales inventados, con correo profesional y jerarquía clara (Fecha $\rightarrow$ Destinatario $\rightarrow$ Vacante).</li>
+              <li><strong>Protocolo limpio:</strong> Sin logos personales inventados, con correo profesional y jerarquía clara (Fecha &rarr; Destinatario &rarr; Vacante).</li>
               <li><strong>Congruencia visual:</strong> Incluye fotografía solo si el rol exige trato público o proyección creativa; omítela en roles administrativos.</li>
               <li><strong>Cero tolerancia a errores:</strong> Una falta de ortografía o un nombre de marca mal escrito provoca descarte inmediato.</li>
             </ul>
@@ -724,7 +706,7 @@
             <ul>
               <li><strong>Criterio y lectura:</strong> Qué lees, cómo te informas más allá de titulares superficiales y cómo articulas tus ideas.</li>
               <li><strong>Adaptabilidad cultural:</strong> Voluntariados en eventos, proyectos propios, intercambios o estancias en otras ciudades.</li>
-              <li><strong>Orden de habilidades:</strong> Separa siempre tus <em>capacidades técnicas</em> (herramientas) de tus <em>habilidades humanas</em> (rasgos personales).</li>
+              <li><strong>Orden de habilidades:</strong> Separa tus <em>capacidades técnicas</em> (herramientas) de tus <em>habilidades humanas</em> (rasgos personales).</li>
             </ul>
           </article>
         </div>
@@ -754,7 +736,7 @@
         <div class="q-feedback" role="status" aria-live="polite"></div>
         <div class="q-nav-controls">
           <span></span>
-          <button type="button" class="q-mini-btn" id="next-q0" disabled>Siguiente pregunta →</button>
+          <button type="button" class="q-mini-btn" id="next-q0" disabled>Siguiente pregunta &rarr;</button>
         </div>
       </div>
 
@@ -770,8 +752,8 @@
         </fieldset>
         <div class="q-feedback" role="status" aria-live="polite"></div>
         <div class="q-nav-controls">
-          <button type="button" class="q-mini-btn" id="prev-q1">← Anterior</button>
-          <button type="button" class="q-mini-btn" id="next-q1" disabled>Siguiente pregunta →</button>
+          <button type="button" class="q-mini-btn" id="prev-q1">&larr; Anterior</button>
+          <button type="button" class="q-mini-btn" id="next-q1" disabled>Siguiente pregunta &rarr;</button>
         </div>
       </div>
 
@@ -787,7 +769,7 @@
         </fieldset>
         <div class="q-feedback" role="status" aria-live="polite"></div>
         <div class="q-nav-controls">
-          <button type="button" class="q-mini-btn" id="prev-q2">← Anterior</button>
+          <button type="button" class="q-mini-btn" id="prev-q2">&larr; Anterior</button>
           <button type="button" class="q-mini-btn" id="finish-q" disabled>Ver resultado final</button>
         </div>
       </div>
@@ -796,7 +778,7 @@
       <div class="result-panel" id="quiz-result" hidden aria-live="polite">
         <span class="course-tag">Verificación Completada</span>
         <div class="score-badge" id="final-score">3 / 3 aciertos</div>
-        <p id="final-msg" style="max-width: 480px; font-size: 0.92rem; line-height: 1.45;"></p>
+        <p id="final-msg" style="max-width: 460px; font-size: 0.84rem; line-height: 1.4;"></p>
         <button type="button" class="btn-nav btn-next" id="restart-quiz">Volver a intentar el quiz</button>
       </div>
     </section>
@@ -807,8 +789,8 @@
   <footer class="bottom-nav">
     <span class="slide-label" id="slide-status">Pantalla 1 de 3 · Guía de uso</span>
     <div class="nav-btns">
-      <button type="button" class="btn-nav btn-prev" id="btn-slide-prev" disabled>← Anterior</button>
-      <button type="button" class="btn-nav btn-next" id="btn-slide-next">Siguiente →</button>
+      <button type="button" class="btn-nav btn-prev" id="btn-slide-prev" disabled>&larr; Anterior</button>
+      <button type="button" class="btn-nav btn-next" id="btn-slide-next">Siguiente &rarr;</button>
     </div>
   </footer>
 </div>
@@ -833,10 +815,7 @@
     if (index < 0 || index >= slides.length) return;
     currentSlide = index;
 
-    slides.forEach((s, i) => {
-      s.classList.toggle('active', i === currentSlide);
-    });
-
+    slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
     stepDots.forEach((dot, i) => {
       if (i === currentSlide) {
         dot.setAttribute('aria-current', 'step');
@@ -848,7 +827,7 @@
     slideStatus.textContent = slideTitles[currentSlide];
     btnPrev.disabled = currentSlide === 0;
     btnNext.disabled = currentSlide === slides.length - 1;
-    btnNext.textContent = currentSlide === slides.length - 1 ? 'Finalizado' : 'Siguiente →';
+    btnNext.textContent = currentSlide === slides.length - 1 ? 'Finalizado' : 'Siguiente \u2192';
   }
 
   btnPrev.addEventListener('click', () => goToSlide(currentSlide - 1));
@@ -863,13 +842,8 @@
   const svgNodes = document.querySelectorAll('.svg-node');
 
   function selectVertex(idx) {
-    vTabs.forEach((tab, i) => {
-      const active = i === idx;
-      tab.setAttribute('aria-selected', active);
-    });
-    vPanels.forEach((panel, i) => {
-      panel.hidden = i !== idx;
-    });
+    vTabs.forEach((tab, i) => tab.setAttribute('aria-selected', i === idx));
+    vPanels.forEach((panel, i) => panel.hidden = i !== idx);
     svgNodes.forEach((node, i) => {
       const circle = node.querySelector('circle');
       circle.setAttribute('fill', i === idx ? '#ED5724' : '#7303C0');
@@ -896,16 +870,16 @@
 
   const feedbacks = [
     {
-      ok: '¡Exacto! Como señala Luis Ábalos, un tono dinámico y afable suma mucho en industrias creativas, siempre que conserve profesionalismo y claridad de objetivos.',
-      no: 'Cuidado: adaptar el tono a una industria creativa no significa perder formalidad profesional ni imitar el lenguaje publicitario de sus redes.'
+      ok: '¡Exacto! Un tono dinámico suma mucho en industrias creativas, siempre que conserve profesionalismo y claridad de objetivos.',
+      no: 'Cuidado: adaptar el tono a una industria creativa no significa perder formalidad ni imitar el lenguaje publicitario de sus redes.'
     },
     {
-      ok: '¡Muy bien! El rigor en los detalles (ortografía, fechas, protocolo) demuestra cómo trabajarás una vez contratado; descuidarlos provoca descartes inmediatos.',
-      no: 'No exactamente. No existe una plantilla única para todas las industrias, ni los títulos pesan más que la atención al detalle en el primer filtro.'
+      ok: '¡Muy bien! El rigor en los detalles (ortografía, fechas, protocolo) demuestra cómo trabajarás; descuidarlos provoca descartes inmediatos.',
+      no: 'No exactamente. No existe una plantilla única para todas las industrias, ni los títulos pesan más que el rigor en el primer filtro.'
     },
     {
-      ok: '¡Correcto! Esas vivencias demuestran mundo, adaptabilidad y criterio real, diferenciándote de quienes solo enumeran materias cursadas.',
-      no: 'Recuerda que debes incluir esa experiencia de vida directamente en el CV con fechas exactas y sin inflar cargos, para que te ayude a conseguir la entrevista.'
+      ok: '¡Correcto! Esas vivencias demuestran mundo y adaptabilidad real, diferenciándote de quienes solo enumeran materias cursadas.',
+      no: 'Recuerda que debes incluir esa experiencia de vida en el CV con fechas exactas y sin inflar cargos, para conseguir la entrevista.'
     }
   ];
 
@@ -965,7 +939,7 @@
 
   document.getElementById('restart-quiz').addEventListener('click', () => {
     scores = [null, null, null];
-    qCards.forEach((card, idx) => {
+    qCards.forEach(card => {
       card.querySelectorAll('.opt-btn').forEach(o => {
         o.disabled = false;
         o.setAttribute('aria-pressed', 'false');
